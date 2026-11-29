@@ -4,8 +4,9 @@
 > Published by Ellie Petal Media at https://devicetesteronline.com
 
 Core diagnostics run in the browser. Microphone recordings and webcam previews
-are processed locally in the page; site traffic measurement (Google Analytics)
-and ad delivery (Google AdSense) are disclosed in the privacy policy:
+are processed locally in the page. The site is ad-free and requires no account.
+Site traffic measurement (Google Analytics) and the optional Ko-fi support widget
+are disclosed in the privacy policy:
 https://devicetesteronline.com/privacy
 
 ## Diagnostic tools

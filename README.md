@@ -6,7 +6,7 @@ Live site: [https://devicetesteronline.com](https://devicetesteronline.com)
 
 ## Overview
 
-Device Test Online is a Vite-powered React SPA. The diagnostic tools run in the browser and use local device APIs where needed, while site-level traffic measurement and advertising are handled separately through Google Analytics and Google AdSense.
+Device Test Online is a Vite-powered React SPA. The diagnostic tools run in the browser and use local device APIs where needed. The site is ad-free and requires no account, with Google Analytics for site traffic measurement and an optional Ko-fi support button.
 
 The current public route surface includes:
 
@@ -71,7 +71,7 @@ The app uses route-driven pages with lazy-loaded diagnostics. Shared metadata, r
 
 - Core diagnostics are designed to process device interactions locally in the browser.
 - Microphone and webcam tests do not upload raw recordings or previews as part of the diagnostic flow.
-- The site currently loads Google Analytics and may load Google AdSense, so the project does not claim zero third-party tracking at the site level.
+- The site loads Google Analytics, Google Fonts, and a Ko-fi support widget, so the project does not claim zero third-party requests or tracking at the site level. The Ko-fi embed runs in a sandboxed iframe to contain its document-writing script.
 - Public-facing trust and privacy copy should stay aligned with `client/index.html`, `client/src/lib/site.ts`, and the public info pages.
 
 ## Validation

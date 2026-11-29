@@ -17,7 +17,7 @@ export default function Contact() {
               <strong className="text-foreground">Contact Email:</strong>{" "}
               <span className="text-primary">legal@devicetesteronline.com</span>
             </p>
-            <p>Use this address for business, legal, privacy, and advertising questions related to Device Test Online.</p>
+            <p>Use this address for business, legal, privacy, and donation questions related to Device Test Online.</p>
           </div>
         </Card>
 
@@ -37,10 +37,10 @@ export default function Contact() {
       </div>
 
       <Card className="border-primary/20 bg-surface p-6">
-        <h2 className="mb-3 font-orbitron text-xl text-white">Advertising and privacy questions</h2>
+        <h2 className="mb-3 font-orbitron text-xl text-white">Donations and privacy questions</h2>
         <div className="space-y-4 text-muted-foreground">
           <p>
-            Device Test Online may load Google Analytics and Google AdSense in the site shell. Questions about those
+            Device Test Online loads Google Analytics and a Ko-fi support widget. Questions about those
             disclosures, consent expectations, or policy wording should be sent to the publisher email above.
           </p>
           <p>

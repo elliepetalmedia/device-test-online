@@ -285,7 +285,7 @@ export const SITE_ROUTES: SiteRouteDefinition[] = [
     title: "Contact Device Test Online",
     uiTitle: "Contact Device Test Online",
     description:
-      "Contact Device Test Online for business, advertising, legal, or publisher-related inquiries.",
+      "Contact Device Test Online for business, donation, legal, or publisher-related inquiries.",
     indexable: true,
   },
   {
@@ -359,7 +359,7 @@ export const ROUTE_CONTENT: Partial<Record<RouteTarget, RouteContentDefinition>>
     secondaryCta: { label: "Read the FAQ", target: "faq" },
     trustCallout: {
       title: "Local diagnostics with honest disclosure",
-      body: "Core device tests run in your browser, while site traffic and ad delivery still rely on Google Analytics and AdSense. Privacy details are documented clearly.",
+      body: "Core device tests run in your browser without ads or accounts. Google Analytics measures site traffic, and a Ko-fi widget offers optional donations. Privacy details are documented clearly.",
       linkTarget: "privacy",
       linkLabel: "Review privacy details",
     },

@@ -8,7 +8,7 @@ export default function Privacy() {
     <PublicInfoPageLayout target="privacy">
       <Card className="border-primary/20 bg-surface p-6">
         <p className="text-sm text-muted-foreground">
-          <strong className="text-foreground">Last Updated:</strong> April 27, 2026
+          <strong className="text-foreground">Last Updated:</strong> November 29, 2026
         </p>
       </Card>
 
@@ -45,18 +45,34 @@ export default function Privacy() {
         </Card>
 
         <Card className="border-primary/20 bg-surface p-6">
-          <h2 className="mb-3 font-orbitron text-xl text-white">3. Analytics and advertising</h2>
+          <h2 className="mb-3 font-orbitron text-xl text-white">3. Analytics, donations, and third-party services</h2>
           <div className="space-y-4 text-muted-foreground">
             <p>
-              Device Test Online currently loads <strong className="text-foreground">Google Analytics</strong> for site
-              traffic measurement and may load <strong className="text-foreground">Google AdSense</strong> for
-              advertising support.
+              Device Test Online is ad-free and does not require an account to use its diagnostics. The site loads{" "}
+              <strong className="text-foreground">Google Analytics</strong> for site traffic measurement. Google may
+              receive page URLs, IP addresses, and browser or device information and use cookies. This site-level
+              measurement is separate from the local diagnostic processing described above. See{" "}
+              <a href="https://policies.google.com/technologies/partner-sites" className="text-primary underline">
+                how Google uses information from sites that use its services
+              </a>.
             </p>
             <p>
-              These third-party services operate separately from the local diagnostic logic and may collect data
-              according to their own technologies, cookie behavior, browser settings, and published policies. If you
-              need the detailed terms for those services, refer to Google&apos;s privacy and advertising documentation in
-              addition to this page.
+              The navigation includes a <strong className="text-foreground">Ko-fi</strong> support button. Loading the
+              button requests its script and image from Ko-fi and its font from Google Fonts, so those providers receive
+              connection information such as your IP address and browser details even if you do not donate. Clicking
+              the button opens Ko-fi in a new tab. Donations are optional and handled on Ko-fi; Device Test Online does
+              not collect payment details through the diagnostic tools. Ko-fi and its payment providers process donation
+              information under their own policies. See the{" "}
+              <a href="https://more.ko-fi.com/privacy" className="text-primary underline">Ko-fi privacy policy</a>.
+            </p>
+            <p>
+              The site also loads its display fonts from Google Fonts. Local diagnostic processing does not mean that
+              the site makes no third-party requests. You can manage cookies and site data through your browser settings
+              and use the{" "}
+              <a href="https://tools.google.com/dlpage/gaoptout" className="text-primary underline">
+                Google Analytics opt-out browser add-on
+              </a>{" "}
+              where supported.
             </p>
           </div>
         </Card>
@@ -81,11 +97,11 @@ export default function Privacy() {
           <div className="space-y-4 text-muted-foreground">
             <p>
               Device Test Online is published by <strong className="text-foreground">Ellie Petal Media</strong>. For
-              privacy, legal, or advertising questions, use the contact details listed on the contact page.
+              privacy, legal, or donation questions, use the contact details listed on the contact page.
             </p>
             <p>
               This policy describes the current site behavior at a high level and may be updated as the diagnostic
-              suite, analytics usage, or advertising setup changes.
+              suite, analytics usage, or donation setup changes.
             </p>
           </div>
         </Card>

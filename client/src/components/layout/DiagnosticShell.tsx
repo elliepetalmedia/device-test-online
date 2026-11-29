@@ -137,7 +137,7 @@ export function DiagnosticShell({
                 </span>
               </Link>
               <p className="mt-1 text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
-                Quick hardware checks
+                Quick hardware checks. NO ADS. NO ACCOUNTS. PRIVATE
               </p>
             </div>
             <button
@@ -152,6 +152,13 @@ export function DiagnosticShell({
           <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
             Start with the device you need to verify, then follow the next suggested check.
           </p>
+          {/* Keep the widget's document.writeln inside its own document. */}
+          <iframe
+            title="Support me on Ko-fi"
+            className="mt-3 h-12 w-full border-0"
+            sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"
+            srcDoc={`<!doctype html><html lang="en"><head><meta charset="UTF-8"><style>body{margin:0}</style></head><body><script src="https://storage.ko-fi.com/cdn/widget/Widget_2.js"></script><script>kofiwidget2.init('Support me on Ko-fi', '#ff7a14', 'P5G82BHOFO');kofiwidget2.draw();</script></body></html>`}
+          />
         </div>
 
         <nav className="space-y-5 p-4">
@@ -266,7 +273,7 @@ export function DiagnosticShell({
                 </Link>
               </div>
               <p className="mb-1">
-                Device Test Online uses Google Analytics and may load Google AdSense. See{" "}
+                Device Test Online is ad-free and uses Google Analytics and a Ko-fi support widget. See{" "}
                 <Link href="/privacy" className="text-primary transition-colors hover:text-primary/80">
                   Privacy
                 </Link>{" "}

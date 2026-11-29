@@ -31,8 +31,8 @@ export default function About() {
             </p>
             <p>
               Device-specific inputs used by those tools stay within the browser execution context for the diagnostic
-              flow. Site traffic measurement and ad delivery are handled separately through Google Analytics and Google
-              AdSense, both of which are disclosed in the privacy policy.
+              flow. The site is ad-free and requires no account. Google Analytics measures site traffic, and an optional
+              Ko-fi button lets visitors support the site. These third-party services are disclosed in the privacy policy.
             </p>
           </div>
         </Card>

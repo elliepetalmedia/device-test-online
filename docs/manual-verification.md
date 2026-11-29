@@ -61,4 +61,7 @@ Verify the main user flows still work:
 - Open the Test Summary / Export modal and confirm results reflect the current session.
 - Confirm the downloadable hardware report and call-setup checklist exports generate text files successfully.
 - Confirm mobile navigation opens, closes, and route changes remain usable on narrow viewports.
-- Confirm footer and privacy/trust text align with the presence of Google Analytics and Google AdSense scripts.
+- Confirm the sidebar reads "Quick hardware checks. NO ADS. NO ACCOUNTS. PRIVATE" in the existing font and size.
+- Confirm the orange "Support me on Ko-fi" button appears below the sidebar introduction on desktop and in the mobile menu, and opens `https://ko-fi.com/P5G82BHOFO` in a new tab.
+- Navigate between diagnostic routes and confirm only one Ko-fi button appears and the page remains intact.
+- Confirm no advertising scripts load, Google Analytics is preserved, and footer and privacy/trust text disclose Analytics and the Ko-fi widget.

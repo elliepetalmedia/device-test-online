@@ -101,6 +101,35 @@ export function RouteTrustCallout({ target }: { target: RouteTarget }) {
 export function DiagnosticSupportSection({ target }: { target: ModuleType }) {
   const content = getRouteContent(target);
 
+  if (content.troubleshooting) {
+    return (
+      <section className="space-y-4 rounded-lg border border-secondary/30 bg-surface p-5">
+        <h2 className="font-orbitron text-sm uppercase tracking-wider text-primary">
+          {content.troubleshooting.title}
+        </h2>
+        <dl className="divide-y divide-secondary/20">
+          {content.troubleshooting.checks.map(({ symptom, meaning, action, link }) => (
+            <div key={symptom} className="space-y-2 py-4 first:pt-0 last:pb-0">
+              <dt className="text-sm font-semibold text-foreground">{symptom}</dt>
+              <dd className="space-y-2 text-sm leading-relaxed text-muted-foreground">
+                <p><strong className="text-foreground">What it means:</strong> {meaning}</p>
+                <p><strong className="text-foreground">Try this:</strong> {action}</p>
+                {link ? (
+                  <Link
+                    href={getRouteDefinitionByTarget(link.target).path}
+                    className="inline-flex rounded font-semibold text-primary underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+                  >
+                    {link.label}
+                  </Link>
+                ) : null}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+    );
+  }
+
   if (!content.interpretation && !content.nextSteps) {
     return null;
   }

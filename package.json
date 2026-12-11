@@ -5,11 +5,12 @@
   "license": "MIT",
   "scripts": {
     "dev": "vite --host 0.0.0.0 --port 5000",
-    "build": "vite build && npm run prerender",
+    "build": "vite build && npm run prerender && npm run verify:build",
     "prerender": "node --experimental-strip-types scripts/prerender.ts",
     "start": "vite preview --host 0.0.0.0 --port 5000",
     "check": "tsc",
-    "verify:site": "node --experimental-strip-types scripts/verify-site-config.ts"
+    "verify:site": "node --experimental-strip-types scripts/verify-site-config.ts",
+    "verify:build": "npm run verify:site && node --experimental-strip-types scripts/verify-built-site.ts"
   },
   "dependencies": {
     "@radix-ui/react-accordion": "^1.2.12",

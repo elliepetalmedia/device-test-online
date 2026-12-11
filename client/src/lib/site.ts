@@ -1,4 +1,4 @@
-export const SITE_URL = "https://devicetesteronline.com";
+export const SITE_URL = "https://devicetestonline.com";
 export const SITE_NAME = "Device Test Online";
 export const SITE_OG_IMAGE = `${SITE_URL}/opengraph.jpg`;
 export const PUBLISHER_NAME = "Ellie Petal Media";
@@ -90,6 +90,15 @@ export interface RouteContentDefinition {
     target: RouteTarget;
   };
   dashboardCategory?: DiagnosticCategory;
+  troubleshooting?: {
+    title: string;
+    checks: Array<{
+      symptom: string;
+      meaning: string;
+      action: string;
+      link?: { target: RouteTarget; label: string };
+    }>;
+  };
   interpretation?: RouteContentBlock;
   nextSteps?: RouteContentBlock;
   workflowCtas?: RouteWorkflowCta[];
@@ -141,7 +150,7 @@ export const SITE_ROUTES: SiteRouteDefinition[] = [
     indexable: true,
   },
   {
-    path: "/mouse-test",
+    path: "/mouse-test/",
     target: "mouse",
     title: "Mouse Test - Check Clicks, Scroll, and Polling Rate",
     uiTitle: "Mouse Diagnostics",
@@ -151,7 +160,7 @@ export const SITE_ROUTES: SiteRouteDefinition[] = [
     indexable: true,
   },
   {
-    path: "/keyboard-test",
+    path: "/keyboard-test/",
     target: "keyboard",
     title: "Keyboard Tester - Check Keys, Ghosting, and NKRO",
     uiTitle: "Keyboard Matrix",
@@ -161,7 +170,7 @@ export const SITE_ROUTES: SiteRouteDefinition[] = [
     indexable: true,
   },
   {
-    path: "/dead-pixel-test",
+    path: "/dead-pixel-test/",
     target: "pixel",
     title: "Monitor Test - Dead Pixels and Display Check",
     uiTitle: "Monitor Test & Pixels",
@@ -171,7 +180,7 @@ export const SITE_ROUTES: SiteRouteDefinition[] = [
     indexable: true,
   },
   {
-    path: "/microphone-test",
+    path: "/microphone-test/",
     target: "mic",
     title: "Microphone Test - Check Mic Recording and Playback",
     uiTitle: "Audio Input Check",
@@ -181,7 +190,7 @@ export const SITE_ROUTES: SiteRouteDefinition[] = [
     indexable: true,
   },
   {
-    path: "/webcam-test",
+    path: "/webcam-test/",
     target: "webcam",
     title: "Webcam Test - Check Camera Feed, Resolution, and FPS",
     uiTitle: "Webcam Diagnostics",
@@ -191,7 +200,7 @@ export const SITE_ROUTES: SiteRouteDefinition[] = [
     indexable: true,
   },
   {
-    path: "/gamepad-test",
+    path: "/gamepad-test/",
     target: "gamepad",
     title: "Gamepad Tester - Controller Buttons, Sticks, and Drift",
     uiTitle: "Controller Input",
@@ -201,7 +210,7 @@ export const SITE_ROUTES: SiteRouteDefinition[] = [
     indexable: true,
   },
   {
-    path: "/typing-test",
+    path: "/typing-test/",
     target: "typing",
     title: "Typing Speed Test - Measure WPM and Accuracy Online",
     uiTitle: "Typing Speed Test",
@@ -211,7 +220,7 @@ export const SITE_ROUTES: SiteRouteDefinition[] = [
     indexable: true,
   },
   {
-    path: "/audio-sync-test",
+    path: "/audio-sync-test/",
     target: "audio-sync",
     title: "Audio Delay Test - Check Headphone and Bluetooth Latency",
     uiTitle: "Audio Latency Test",
@@ -221,7 +230,7 @@ export const SITE_ROUTES: SiteRouteDefinition[] = [
     indexable: true,
   },
   {
-    path: "/speaker-test",
+    path: "/speaker-test/",
     target: "speaker",
     title: "Speaker Test - Check Left and Right Audio Output",
     uiTitle: "Speaker Test",
@@ -231,7 +240,7 @@ export const SITE_ROUTES: SiteRouteDefinition[] = [
     indexable: true,
   },
   {
-    path: "/headphone-test",
+    path: "/headphone-test/",
     target: "headphone",
     title: "Headphone Test - Check Stereo Balance and Ear Channels",
     uiTitle: "Headphone Test",
@@ -241,7 +250,7 @@ export const SITE_ROUTES: SiteRouteDefinition[] = [
     indexable: true,
   },
   {
-    path: "/double-click-test",
+    path: "/double-click-test/",
     target: "double-click",
     title: "Double Click Test - Detect Mouse Switch Bounce Online",
     uiTitle: "Double Click Test",
@@ -251,7 +260,7 @@ export const SITE_ROUTES: SiteRouteDefinition[] = [
     indexable: true,
   },
   {
-    path: "/refresh-rate-test",
+    path: "/refresh-rate-test/",
     target: "refresh-rate",
     title: "Refresh Rate Test - Check Your Monitor Hz Online",
     uiTitle: "Refresh Rate Test",
@@ -261,7 +270,7 @@ export const SITE_ROUTES: SiteRouteDefinition[] = [
     indexable: true,
   },
   {
-    path: "/touchscreen-test",
+    path: "/touchscreen-test/",
     target: "touchscreen",
     title: "Touchscreen Test - Check Touch Points and Dead Zones",
     uiTitle: "Touchscreen Test",
@@ -271,7 +280,7 @@ export const SITE_ROUTES: SiteRouteDefinition[] = [
     indexable: true,
   },
   {
-    path: "/about",
+    path: "/about/",
     target: "about",
     title: "About Device Test Online",
     uiTitle: "About Device Test Online",
@@ -280,7 +289,7 @@ export const SITE_ROUTES: SiteRouteDefinition[] = [
     indexable: true,
   },
   {
-    path: "/contact",
+    path: "/contact/",
     target: "contact",
     title: "Contact Device Test Online",
     uiTitle: "Contact Device Test Online",
@@ -289,7 +298,7 @@ export const SITE_ROUTES: SiteRouteDefinition[] = [
     indexable: true,
   },
   {
-    path: "/privacy",
+    path: "/privacy/",
     target: "privacy",
     title: "Privacy Policy - Device Test Online",
     uiTitle: "Privacy Policy",
@@ -298,7 +307,7 @@ export const SITE_ROUTES: SiteRouteDefinition[] = [
     indexable: true,
   },
   {
-    path: "/faq",
+    path: "/faq/",
     target: "faq",
     title: "FAQ and Hardware Diagnostic Guide",
     uiTitle: "FAQ & Guide",
@@ -307,7 +316,7 @@ export const SITE_ROUTES: SiteRouteDefinition[] = [
     indexable: true,
   },
   {
-    path: "/fix-microphone-not-working",
+    path: "/fix-microphone-not-working/",
     target: "fix-microphone-not-working",
     title: "How to Fix a Microphone That Is Not Working",
     uiTitle: "Fix Microphone Not Working",
@@ -316,7 +325,7 @@ export const SITE_ROUTES: SiteRouteDefinition[] = [
     indexable: true,
   },
   {
-    path: "/fix-webcam-not-working",
+    path: "/fix-webcam-not-working/",
     target: "fix-webcam-not-working",
     title: "How to Fix a Webcam That Is Not Working",
     uiTitle: "Fix Webcam Not Working",
@@ -325,7 +334,7 @@ export const SITE_ROUTES: SiteRouteDefinition[] = [
     indexable: true,
   },
   {
-    path: "/fix-mouse-double-clicking",
+    path: "/fix-mouse-double-clicking/",
     target: "fix-mouse-double-clicking",
     title: "How to Fix a Mouse That Keeps Double Clicking",
     uiTitle: "Fix Mouse Double Clicking",
@@ -334,7 +343,7 @@ export const SITE_ROUTES: SiteRouteDefinition[] = [
     indexable: true,
   },
   {
-    path: "/fix-monitor-not-running-at-144hz",
+    path: "/fix-monitor-not-running-at-144hz/",
     target: "fix-monitor-not-running-at-144hz",
     title: "How to Fix a Monitor That Is Not Running at 144Hz",
     uiTitle: "Fix Monitor Not Running at 144Hz",
@@ -343,7 +352,7 @@ export const SITE_ROUTES: SiteRouteDefinition[] = [
     indexable: true,
   },
   {
-    path: "/fix-headphones-only-playing-in-one-ear",
+    path: "/fix-headphones-only-playing-in-one-ear/",
     target: "fix-headphones-only-playing-in-one-ear",
     title: "How to Fix Headphones That Only Play in One Ear",
     uiTitle: "Fix One-Ear Headphone Audio",
@@ -368,18 +377,30 @@ export const ROUTE_CONTENT: Partial<Record<RouteTarget, RouteContentDefinition>>
   mouse: {
     relatedTargets: ["double-click", "keyboard", "gamepad"],
     dashboardCategory: "input",
-    interpretation: {
-      title: "How to interpret this mouse test",
-      paragraphs: [
-        "Consistent button lighting and stable scroll events usually point to a healthy switch and encoder path.",
-        "Polling spikes and sudden drops can still be caused by surface quality, USB hubs, power management, or browser sampling limits rather than the sensor alone.",
-      ],
-    },
-    nextSteps: {
-      title: "What to try next if something looks wrong",
-      paragraphs: [
-        "Move to the double click test if one button feels unreliable, then confirm the mouse on another USB port or another computer.",
-        "If only motion rate looks unstable, test on a clean pad and disable USB power saving before assuming the sensor is failing.",
+    troubleshooting: {
+      title: "Troubleshoot mouse clicks, scrolling, and polling",
+      checks: [
+        {
+          symptom: "A click does not register",
+          meaning: "The browser did not receive that button press in the test area. One missed click does not prove the switch is bad.",
+          action: "Click inside the test box and repeat left, right, and middle presses separately. If the same button keeps failing, try a different USB port or another computer.",
+        },
+        {
+          symptom: "One press seems to register twice",
+          meaning: "Repeated extra clicks may come from a worn switch or mouse software. The button highlight alone cannot tell which.",
+          action: "Test one deliberate press at a time. If extra clicks persist, compare with the same mouse on another computer before replacing it.",
+          link: { target: "double-click", label: "Run the Double Click Test" },
+        },
+        {
+          symptom: "The scroll wheel skips or reverses",
+          meaning: "During a vertical wheel test, the arrows show the direction the browser reports. A reversal while scrolling one way can come from wheel behavior or software.",
+          action: "Inside the test box, roll the wheel slowly in one direction at a time. Compare with scrolling in another app; if it repeats, try the mouse on another computer.",
+        },
+        {
+          symptom: "Polling rate jumps or reads lower than expected",
+          meaning: "The displayed rate estimates how often pointer events reach this browser tab. It is not a direct measurement of the mouse sensor or USB polling.",
+          action: "Move the mouse continuously inside the test area for several seconds. Compare with the same browser and setup after plugging the mouse or receiver directly into a USB port instead of a hub.",
+        },
       ],
     },
     workflowCtas: [
@@ -555,18 +576,25 @@ export const ROUTE_CONTENT: Partial<Record<RouteTarget, RouteContentDefinition>>
   mic: {
     relatedTargets: ["speaker", "webcam", "audio-sync"],
     dashboardCategory: "audio",
-    interpretation: {
-      title: "How to interpret microphone results",
-      paragraphs: [
-        "A healthy recording path should capture your voice clearly with visible level changes and an audible playback sample.",
-        "If recording works but sounds thin, clipped, or distant, the issue may be placement, gain, OS input selection, or noise suppression rather than total mic failure.",
-      ],
-    },
-    nextSteps: {
-      title: "What to try next if the mic still fails",
-      paragraphs: [
-        "Check browser permission, OS input device selection, mute buttons, and whether a call app is already holding the microphone open.",
-        "Run the speaker test and webcam test after this page so you can validate the full call setup instead of checking audio input in isolation.",
+    troubleshooting: {
+      title: "Troubleshoot microphone recording and playback",
+      checks: [
+        {
+          symptom: "Microphone permission is denied",
+          meaning: "The browser could not open your microphone, so no recording was made. This does not tell you whether the microphone works.",
+          action: "Allow microphone access for this site in your browser. If it is already allowed, check that your operating system lets the browser use the microphone. Then try Start Recording again.",
+          link: { target: "fix-microphone-not-working", label: "Open the microphone troubleshooting guide" },
+        },
+        {
+          symptom: "The meter stays flat while you speak",
+          meaning: "The meter is not showing a clear input signal during the five-second recording. That does not rule out a muted or very quiet input, or the wrong microphone.",
+          action: "Unmute the mic, select the intended input in your system sound settings, and check its input level. Reset, make another recording, and listen back.",
+        },
+        {
+          symptom: "The meter moves but playback is silent",
+          meaning: "The browser detected input during recording, but the meter cannot tell whether your voice was captured clearly or which output is playing it.",
+          action: "Select Play Your Recording, then try Test Speakers (5s Tone). If both are silent, check tab mute, system volume, and the output device. If the tone plays, check the selected mic and record a new sample. If only recording playback still fails, try another browser.",
+        },
       ],
     },
     workflowCtas: [
@@ -583,7 +611,7 @@ export const ROUTE_CONTENT: Partial<Record<RouteTarget, RouteContentDefinition>>
     ],
     trustCallout: {
       title: "Microphone capture is processed locally",
-      body: "The microphone test records and replays audio in this browser tab only. Analytics and ads are site-level services and do not receive raw microphone data.",
+      body: "The microphone test records and replays audio in this browser tab only. Site analytics do not receive the audio recording.",
       linkTarget: "privacy",
       linkLabel: "See privacy policy",
     },
@@ -978,8 +1006,14 @@ const defaultMeta = {
 };
 
 export function getRouteDefinition(path: string): SiteRouteDefinition {
+  // Accept the canonical path and its exact no-slash alias only.
+  // The same resolver drives both the visible route and its metadata.
   return (
-    SITE_ROUTES.find((route) => route.path === path) ?? {
+    SITE_ROUTES.find(
+      (route) =>
+        path === route.path ||
+        (route.path !== "/" && path === route.path.slice(0, -1)),
+    ) ?? {
       path,
       target: "not-found",
       title: `Page Not Found - ${SITE_NAME}`,
@@ -987,7 +1021,6 @@ export function getRouteDefinition(path: string): SiteRouteDefinition {
         "The page you requested could not be found. Use Device Test Online to return to the diagnostic tools.",
       uiTitle: "Page Not Found",
       indexable: false,
-      canonicalPath: path,
     }
   );
 }
@@ -1046,10 +1079,16 @@ function upsertStructuredData(id: string, data: Record<string, unknown>) {
   element.textContent = JSON.stringify(data);
 }
 
+export function getCanonicalUrl(path: string): string {
+  if (path === "/") return `${SITE_URL}/`;
+  const slashPath = path.endsWith("/") ? path : `${path}/`;
+  return `${SITE_URL}${slashPath}`;
+}
+
 export function buildStructuredData(path: string) {
   const route = getRouteDefinition(path);
   const meta = { ...defaultMeta, ...route };
-  const currentUrl = `${SITE_URL}${meta.canonicalPath ?? meta.path}`;
+  const currentUrl = getCanonicalUrl(meta.canonicalPath ?? meta.path);
   const routeContent = getRouteContent(route.target);
 
   switch (routeContent.schemaKind) {
@@ -1139,7 +1178,7 @@ export function buildStructuredData(path: string) {
         mainEntity: {
           "@type": "Organization",
           name: PUBLISHER_NAME,
-          email: "legal@devicetesteronline.com",
+          email: "legal@devicetestonline.com",
         },
       };
     case "privacy":
@@ -1184,7 +1223,7 @@ export function buildStructuredData(path: string) {
 export function applyRouteMetadata(path: string) {
   const route = getRouteDefinition(path);
   const meta = { ...defaultMeta, ...route };
-  const canonicalUrl = `${SITE_URL}${meta.canonicalPath ?? meta.path}`;
+  const canonicalUrl = getCanonicalUrl(meta.canonicalPath ?? meta.path);
 
   document.title = meta.title;
 
@@ -1203,10 +1242,6 @@ export function applyRouteMetadata(path: string) {
   upsertMeta('meta[property="og:type"]', {
     property: "og:type",
     content: "website",
-  });
-  upsertMeta('meta[property="og:url"]', {
-    property: "og:url",
-    content: canonicalUrl,
   });
   upsertMeta('meta[property="og:image"]', {
     property: "og:image",
@@ -1232,10 +1267,19 @@ export function applyRouteMetadata(path: string) {
     name: "robots",
     content: meta.indexable ? "index,follow" : "noindex,nofollow",
   });
+  if (route.target === "not-found") {
+    document.head.querySelector('link[rel="canonical"]')?.remove();
+    document.head.querySelector('meta[property="og:url"]')?.remove();
+    document.head.querySelector('script[data-schema-id="route-schema"]')?.remove();
+    return;
+  }
   upsertMeta('link[rel="canonical"]', {
     rel: "canonical",
     href: canonicalUrl,
   });
-
+  upsertMeta('meta[property="og:url"]', {
+    property: "og:url",
+    content: canonicalUrl,
+  });
   upsertStructuredData("route-schema", buildStructuredData(path));
 }

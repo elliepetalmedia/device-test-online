@@ -3,8 +3,8 @@ import path from "node:path";
 import {
   MODULE_ROUTES,
   SITE_ROUTES,
-  SITE_URL,
   buildStructuredData,
+  getCanonicalUrl,
   getRouteContent,
   getRouteDefinitionByTarget,
 } from "../client/src/lib/site.ts";
@@ -44,6 +44,16 @@ function buildRootFallback(routePath: string): string {
   const description = escapeHtml(route.description);
 
   const blocks: string[] = [];
+  if (content.troubleshooting) {
+    const { title, checks } = content.troubleshooting;
+    const rows = checks.map(({ symptom, meaning, action, link }) => {
+      const next = link
+        ? `<p><a href="${escapeHtml(getRouteDefinitionByTarget(link.target).path)}">${escapeHtml(link.label)}</a></p>`
+        : "";
+      return `<div><dt>${escapeHtml(symptom)}</dt><dd><p><strong>What it means:</strong> ${escapeHtml(meaning)}</p><p><strong>Try this:</strong> ${escapeHtml(action)}</p>${next}</dd></div>`;
+    });
+    blocks.push(`<section><h2>${escapeHtml(title)}</h2><dl>${rows.join("")}</dl></section>`);
+  }
   if (content.interpretation) {
     blocks.push(
       `<h2>${escapeHtml(content.interpretation.title)}</h2>` +
@@ -93,7 +103,7 @@ function buildRootFallback(routePath: string): string {
 
 function renderRouteHtml(template: string, routePath: string): string {
   const route = SITE_ROUTES.find((r) => r.path === routePath)!;
-  const canonicalUrl = `${SITE_URL}${route.path}`;
+  const canonicalUrl = getCanonicalUrl(route.path);
   const robots = route.indexable ? "index,follow" : "noindex,nofollow";
   const schema = JSON.stringify(buildStructuredData(route.path)).replace(
     /<\//g,
@@ -158,7 +168,7 @@ function renderRouteHtml(template: string, routePath: string): string {
   html = replaceOnce(
     html,
     /<\/head>/,
-    `    <script type="application/ld+json">${schema}</script>\n  </head>`,
+    `    <script type="application/ld+json" data-schema-id="route-schema">${schema}</script>\n  </head>`,
     "json-ld",
   );
   html = replaceOnce(
@@ -167,22 +177,15 @@ function renderRouteHtml(template: string, routePath: string): string {
     () => buildRootFallback(route.path),
     "#root fallback",
   );
-  return html;
-}
-
-function refreshSitemapLastmod(): void {
-  const sitemapPath = path.join(DIST_DIR, "sitemap.xml");
-  let xml: string;
-  try {
-    xml = readFileSync(sitemapPath, "utf8");
-  } catch {
-    console.warn("Prerender: sitemap.xml not found, skipping lastmod refresh.");
-    return;
+  if (route.path !== "/") {
+    html = replaceOnce(
+      html,
+      /<noscript>[\s\S]*?<\/noscript>/,
+      "<noscript><p>Enable JavaScript to run this diagnostic or use interactive controls.</p></noscript>",
+      "route noscript notice",
+    );
   }
-  const today = new Date().toISOString().slice(0, 10);
-  xml = xml.replace(/<url>\s*(?:<lastmod>.*?<\/lastmod>\s*)?<loc>/g, `<url><lastmod>${today}</lastmod><loc>`);
-  writeFileSync(sitemapPath, xml);
-  console.log(`Prerender: refreshed sitemap lastmod to ${today}.`);
+  return html;
 }
 
 let template: string;
@@ -205,5 +208,4 @@ for (const route of SITE_ROUTES) {
   console.log(`Prerender: ${route.path} -> ${path.relative(DIST_DIR, outPath)}`);
 }
 
-refreshSitemapLastmod();
 console.log(`Prerender: done (${SITE_ROUTES.length} routes).`);

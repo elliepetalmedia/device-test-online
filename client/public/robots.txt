@@ -16,4 +16,4 @@ Allow: /
 User-agent: CCBot
 Allow: /
 
-Sitemap: https://devicetesteronline.com/sitemap.xml
+Sitemap: https://devicetestonline.com/sitemap.xml

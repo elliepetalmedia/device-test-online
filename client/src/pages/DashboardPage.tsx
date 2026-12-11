@@ -59,22 +59,22 @@ const groupedCategories: Array<{
 const useCases = [
   {
     title: "Call Setup",
-    href: "/microphone-test",
+    href: "/microphone-test/",
     description: "Mic, speaker, webcam, latency",
   },
   {
     title: "Gaming Input",
-    href: "/mouse-test",
+    href: "/mouse-test/",
     description: "Mouse, double-click, keyboard, controller",
   },
   {
     title: "Used Laptop Check",
-    href: "/dead-pixel-test",
+    href: "/dead-pixel-test/",
     description: "Display, keyboard, webcam, microphone",
   },
   {
     title: "Phone or Tablet Screen",
-    href: "/touchscreen-test",
+    href: "/touchscreen-test/",
     description: "Touch coverage and panel health",
   },
 ];
@@ -176,19 +176,19 @@ export default function DashboardPage() {
           <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
             {[
               {
-                href: "/faq",
+                href: "/faq/",
                 icon: BookOpenText,
                 title: "FAQ",
                 description: "Cross-tool guidance and troubleshooting routes.",
               },
               {
-                href: "/privacy",
+                href: "/privacy/",
                 icon: LockKeyhole,
                 title: "Privacy",
                 description: "Local device processing and site-level disclosure.",
               },
               {
-                href: "/about",
+                href: "/about/",
                 icon: ShieldCheck,
                 title: "About",
                 description: "Publisher context and contact path.",

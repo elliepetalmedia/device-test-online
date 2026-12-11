@@ -15,7 +15,7 @@ export default function Contact() {
             </p>
             <p>
               <strong className="text-foreground">Contact Email:</strong>{" "}
-              <span className="text-primary">legal@devicetesteronline.com</span>
+              <span className="text-primary">legal@devicetestonline.com</span>
             </p>
             <p>Use this address for business, legal, privacy, and donation questions related to Device Test Online.</p>
           </div>

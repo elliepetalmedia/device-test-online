@@ -4,6 +4,8 @@ import {
   SITE_ROUTES,
   buildStructuredData,
   getRouteContent,
+  getRouteDefinition,
+  getCanonicalUrl,
   getRouteDefinitionByTarget,
   type ModuleType,
 } from "../client/src/lib/site.ts";
@@ -143,7 +145,27 @@ function verifyExpectedRoutes() {
   }
 }
 
+function verifyCanonicalRouteLookup() {
+  for (const route of SITE_ROUTES) {
+    assert(route.path.endsWith("/"), `Missing canonical slash: ${route.path}`);
+    const alias = route.path === "/" ? "/" : route.path.slice(0, -1);
+    for (const pathname of [route.path, alias]) {
+      const resolved = getRouteDefinition(pathname);
+      assert(resolved === route, `Wrong route for ${pathname}`);
+      assert(
+        buildStructuredData(pathname).url === getCanonicalUrl(route.path),
+        `Wrong structured data URL for ${pathname}`,
+      );
+    }
+  }
+  for (const pathname of ["/MOUSE-TEST/", "/mouse-test//", "/__missing__/", "//"]) {
+    const route = getRouteDefinition(pathname);
+    assert(route.target === "not-found" && !route.indexable, `Expected a noindex 404: ${pathname}`);
+  }
+}
+
 verifyUniqueRoutes();
+verifyCanonicalRouteLookup();
 verifyExpectedRoutes();
 verifyRelatedTargets();
 verifyStructuredData();

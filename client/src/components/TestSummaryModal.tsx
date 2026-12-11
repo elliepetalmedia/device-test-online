@@ -53,7 +53,7 @@ export function TestSummaryModal() {
       }
     });
 
-    report += "\nGenerated at: https://devicetesteronline.com\n";
+    report += "\nGenerated at: https://devicetestonline.com\n";
     report += "==========================================";
     return report;
   };

@@ -978,12 +978,13 @@ const defaultMeta = {
 };
 
 export function getRouteDefinition(path: string): SiteRouteDefinition {
-  const normalize = (value: string): string =>
-    value === "/" ? "/" : value.replace(/\/+$/, "");
-  const normalizedPath = normalize(path);
+  // Accept the canonical path and its exact no-slash alias only.
+  // The same resolver drives both the visible route and its metadata.
   return (
     SITE_ROUTES.find(
-      (route) => normalize(route.path) === normalizedPath,
+      (route) =>
+        path === route.path ||
+        (route.path !== "/" && path === route.path.slice(0, -1)),
     ) ?? {
       path,
       target: "not-found",
@@ -992,7 +993,6 @@ export function getRouteDefinition(path: string): SiteRouteDefinition {
         "The page you requested could not be found. Use Device Test Online to return to the diagnostic tools.",
       uiTitle: "Page Not Found",
       indexable: false,
-      canonicalPath: path,
     }
   );
 }
@@ -1215,10 +1215,6 @@ export function applyRouteMetadata(path: string) {
     property: "og:type",
     content: "website",
   });
-  upsertMeta('meta[property="og:url"]', {
-    property: "og:url",
-    content: canonicalUrl,
-  });
   upsertMeta('meta[property="og:image"]', {
     property: "og:image",
     content: SITE_OG_IMAGE,
@@ -1243,10 +1239,19 @@ export function applyRouteMetadata(path: string) {
     name: "robots",
     content: meta.indexable ? "index,follow" : "noindex,nofollow",
   });
+  if (route.target === "not-found") {
+    document.head.querySelector('link[rel="canonical"]')?.remove();
+    document.head.querySelector('meta[property="og:url"]')?.remove();
+    document.head.querySelector('script[data-schema-id="route-schema"]')?.remove();
+    return;
+  }
   upsertMeta('link[rel="canonical"]', {
     rel: "canonical",
     href: canonicalUrl,
   });
-
+  upsertMeta('meta[property="og:url"]', {
+    property: "og:url",
+    content: canonicalUrl,
+  });
   upsertStructuredData("route-schema", buildStructuredData(path));
 }

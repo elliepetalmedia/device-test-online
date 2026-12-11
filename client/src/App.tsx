@@ -5,7 +5,7 @@ import {
   type ComponentType,
   type LazyExoticComponent,
 } from "react";
-import { Switch, Route, useLocation } from "wouter";
+import { useLocation } from "wouter";
 
 import About from "@/pages/About";
 import Contact from "@/pages/Contact";
@@ -23,7 +23,7 @@ import {
   applyRouteMetadata,
   getRouteDefinitionByTarget,
   isDiagnosticTarget,
-  SITE_ROUTES,
+  getRouteDefinition,
   type ModuleType,
   type RouteTarget,
 } from "@/lib/site";
@@ -126,29 +126,9 @@ function renderRouteTarget(target: RouteTarget) {
   return StaticPage ? <StaticPage /> : <NotFound />;
 }
 
-function Router() {
-  return (
-    <Switch>
-      {SITE_ROUTES.map((route) => (
-        <Route key={route.path} path={route.path}>
-          {renderRouteTarget(route.target)}
-        </Route>
-      ))}
-      {SITE_ROUTES.filter((route) => route.path !== "/").map((route) => (
-        <Route
-          key={`${route.path}-no-slash`}
-          path={route.path.replace(/\/+$/, "")}
-        >
-          {renderRouteTarget(route.target)}
-        </Route>
-      ))}
-      <Route component={NotFound} />
-    </Switch>
-  );
-}
-
 function App() {
   const [location] = useLocation();
+  const route = getRouteDefinition(location);
 
   useEffect(() => {
     applyRouteMetadata(location);
@@ -156,7 +136,7 @@ function App() {
 
   return (
     <>
-      <Router />
+      {renderRouteTarget(route.target)}
       <Toaster />
     </>
   );

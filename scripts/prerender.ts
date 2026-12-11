@@ -158,7 +158,7 @@ function renderRouteHtml(template: string, routePath: string): string {
   html = replaceOnce(
     html,
     /<\/head>/,
-    `    <script type="application/ld+json">${schema}</script>\n  </head>`,
+    `    <script type="application/ld+json" data-schema-id="route-schema">${schema}</script>\n  </head>`,
     "json-ld",
   );
   html = replaceOnce(
@@ -167,22 +167,15 @@ function renderRouteHtml(template: string, routePath: string): string {
     () => buildRootFallback(route.path),
     "#root fallback",
   );
-  return html;
-}
-
-function refreshSitemapLastmod(): void {
-  const sitemapPath = path.join(DIST_DIR, "sitemap.xml");
-  let xml: string;
-  try {
-    xml = readFileSync(sitemapPath, "utf8");
-  } catch {
-    console.warn("Prerender: sitemap.xml not found, skipping lastmod refresh.");
-    return;
+  if (route.path !== "/") {
+    html = replaceOnce(
+      html,
+      /<noscript>[\s\S]*?<\/noscript>/,
+      "<noscript><p>Enable JavaScript to run this diagnostic or use interactive controls.</p></noscript>",
+      "route noscript notice",
+    );
   }
-  const today = new Date().toISOString().slice(0, 10);
-  xml = xml.replace(/<url>\s*(?:<lastmod>.*?<\/lastmod>\s*)?<loc>/g, `<url><lastmod>${today}</lastmod><loc>`);
-  writeFileSync(sitemapPath, xml);
-  console.log(`Prerender: refreshed sitemap lastmod to ${today}.`);
+  return html;
 }
 
 let template: string;
@@ -205,5 +198,4 @@ for (const route of SITE_ROUTES) {
   console.log(`Prerender: ${route.path} -> ${path.relative(DIST_DIR, outPath)}`);
 }
 
-refreshSitemapLastmod();
 console.log(`Prerender: done (${SITE_ROUTES.length} routes).`);

@@ -41,19 +41,19 @@ export default function FAQ() {
               </AccordionTrigger>
               <AccordionContent className="text-base leading-relaxed text-gray-300">
                 Start with the{" "}
-                <Link href="/microphone-test" className="text-primary hover:underline">
+                <Link href="/microphone-test/" className="text-primary hover:underline">
                   microphone test
                 </Link>
                 , then continue to{" "}
-                <Link href="/speaker-test" className="text-primary hover:underline">
+                <Link href="/speaker-test/" className="text-primary hover:underline">
                   speaker output
                 </Link>
                 ,{" "}
-                <Link href="/webcam-test" className="text-primary hover:underline">
+                <Link href="/webcam-test/" className="text-primary hover:underline">
                   webcam preview
                 </Link>
                 , and finally the{" "}
-                <Link href="/audio-sync-test" className="text-primary hover:underline">
+                <Link href="/audio-sync-test/" className="text-primary hover:underline">
                   audio sync test
                 </Link>
                 {" "}if wireless audio feels delayed.
@@ -65,11 +65,11 @@ export default function FAQ() {
               </AccordionTrigger>
               <AccordionContent className="text-base leading-relaxed text-gray-300">
                 Use the broader{" "}
-                <Link href="/mouse-test" className="text-primary hover:underline">
+                <Link href="/mouse-test/" className="text-primary hover:underline">
                   mouse test
                 </Link>
                 {" "}for buttons, scroll, and polling, then move to the{" "}
-                <Link href="/double-click-test" className="text-primary hover:underline">
+                <Link href="/double-click-test/" className="text-primary hover:underline">
                   double click test
                 </Link>
                 {" "}if one switch seems to be bouncing or opening things twice.
@@ -81,11 +81,11 @@ export default function FAQ() {
               </AccordionTrigger>
               <AccordionContent className="text-base leading-relaxed text-gray-300">
                 Use{" "}
-                <Link href="/dead-pixel-test" className="text-primary hover:underline">
+                <Link href="/dead-pixel-test/" className="text-primary hover:underline">
                   monitor test
                 </Link>
                 {" "}for pixel inspection and solid-color checks. Use{" "}
-                <Link href="/refresh-rate-test" className="text-primary hover:underline">
+                <Link href="/refresh-rate-test/" className="text-primary hover:underline">
                   refresh rate test
                 </Link>
                 {" "}when motion feels capped or the display seems stuck below its rated Hz.
@@ -115,11 +115,11 @@ export default function FAQ() {
               <AccordionContent className="text-base leading-relaxed text-gray-300">
                 The most common causes are browser permission denial, the wrong input device being selected, or another
                 app already using the device. Use the dedicated{" "}
-                <Link href="/fix-microphone-not-working" className="text-primary hover:underline">
+                <Link href="/fix-microphone-not-working/" className="text-primary hover:underline">
                   microphone
                 </Link>
                 {" "}or{" "}
-                <Link href="/fix-webcam-not-working" className="text-primary hover:underline">
+                <Link href="/fix-webcam-not-working/" className="text-primary hover:underline">
                   webcam
                 </Link>
                 {" "}troubleshooting page if you need a step-by-step fix path.
@@ -167,7 +167,7 @@ export default function FAQ() {
               </AccordionTrigger>
               <AccordionContent className="text-base leading-relaxed text-gray-300">
                 Wireless audio adds encoding, transport, and decoding delay. Use the{" "}
-                <Link href="/audio-sync-test" className="text-primary hover:underline">
+                <Link href="/audio-sync-test/" className="text-primary hover:underline">
                   audio sync test
                 </Link>
                 {" "}to compare perceived delay across wired and wireless paths.
@@ -179,11 +179,11 @@ export default function FAQ() {
               </AccordionTrigger>
               <AccordionContent className="text-base leading-relaxed text-gray-300">
                 First confirm channel balance on the{" "}
-                <Link href="/speaker-test" className="text-primary hover:underline">
+                <Link href="/speaker-test/" className="text-primary hover:underline">
                   speaker
                 </Link>
                 {" "}or{" "}
-                <Link href="/headphone-test" className="text-primary hover:underline">
+                <Link href="/headphone-test/" className="text-primary hover:underline">
                   headphone
                 </Link>
                 {" "}page, then use the one-ear troubleshooting guide if the issue persists.
@@ -195,7 +195,7 @@ export default function FAQ() {
               </AccordionTrigger>
               <AccordionContent className="text-base leading-relaxed text-gray-300">
                 Use the{" "}
-                <Link href="/touchscreen-test" className="text-primary hover:underline">
+                <Link href="/touchscreen-test/" className="text-primary hover:underline">
                   touchscreen test
                 </Link>
                 {" "}and drag across edges, corners, and the center. A repeated missed area is more meaningful than one
@@ -240,16 +240,16 @@ export default function FAQ() {
                 Use the symptom guides when the test confirms a problem but you need an ordered troubleshooting path.
               </p>
               <div className="flex flex-wrap gap-3 text-sm">
-                <Link href="/fix-microphone-not-working" className="text-primary hover:underline">
+                <Link href="/fix-microphone-not-working/" className="text-primary hover:underline">
                   Fix microphone
                 </Link>
-                <Link href="/fix-webcam-not-working" className="text-primary hover:underline">
+                <Link href="/fix-webcam-not-working/" className="text-primary hover:underline">
                   Fix webcam
                 </Link>
-                <Link href="/fix-mouse-double-clicking" className="text-primary hover:underline">
+                <Link href="/fix-mouse-double-clicking/" className="text-primary hover:underline">
                   Fix double-clicking mouse
                 </Link>
-                <Link href="/fix-monitor-not-running-at-144hz" className="text-primary hover:underline">
+                <Link href="/fix-monitor-not-running-at-144hz/" className="text-primary hover:underline">
                   Fix 144Hz issues
                 </Link>
               </div>

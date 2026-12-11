@@ -1,4 +1,4 @@
-export const SITE_URL = "https://devicetesteronline.com";
+export const SITE_URL = "https://devicetestonline.com";
 export const SITE_NAME = "Device Test Online";
 export const SITE_OG_IMAGE = `${SITE_URL}/opengraph.jpg`;
 export const PUBLISHER_NAME = "Ellie Petal Media";
@@ -141,7 +141,7 @@ export const SITE_ROUTES: SiteRouteDefinition[] = [
     indexable: true,
   },
   {
-    path: "/mouse-test",
+    path: "/mouse-test/",
     target: "mouse",
     title: "Mouse Test - Check Clicks, Scroll, and Polling Rate",
     uiTitle: "Mouse Diagnostics",
@@ -151,7 +151,7 @@ export const SITE_ROUTES: SiteRouteDefinition[] = [
     indexable: true,
   },
   {
-    path: "/keyboard-test",
+    path: "/keyboard-test/",
     target: "keyboard",
     title: "Keyboard Tester - Check Keys, Ghosting, and NKRO",
     uiTitle: "Keyboard Matrix",
@@ -161,7 +161,7 @@ export const SITE_ROUTES: SiteRouteDefinition[] = [
     indexable: true,
   },
   {
-    path: "/dead-pixel-test",
+    path: "/dead-pixel-test/",
     target: "pixel",
     title: "Monitor Test - Dead Pixels and Display Check",
     uiTitle: "Monitor Test & Pixels",
@@ -171,7 +171,7 @@ export const SITE_ROUTES: SiteRouteDefinition[] = [
     indexable: true,
   },
   {
-    path: "/microphone-test",
+    path: "/microphone-test/",
     target: "mic",
     title: "Microphone Test - Check Mic Recording and Playback",
     uiTitle: "Audio Input Check",
@@ -181,7 +181,7 @@ export const SITE_ROUTES: SiteRouteDefinition[] = [
     indexable: true,
   },
   {
-    path: "/webcam-test",
+    path: "/webcam-test/",
     target: "webcam",
     title: "Webcam Test - Check Camera Feed, Resolution, and FPS",
     uiTitle: "Webcam Diagnostics",
@@ -191,7 +191,7 @@ export const SITE_ROUTES: SiteRouteDefinition[] = [
     indexable: true,
   },
   {
-    path: "/gamepad-test",
+    path: "/gamepad-test/",
     target: "gamepad",
     title: "Gamepad Tester - Controller Buttons, Sticks, and Drift",
     uiTitle: "Controller Input",
@@ -201,7 +201,7 @@ export const SITE_ROUTES: SiteRouteDefinition[] = [
     indexable: true,
   },
   {
-    path: "/typing-test",
+    path: "/typing-test/",
     target: "typing",
     title: "Typing Speed Test - Measure WPM and Accuracy Online",
     uiTitle: "Typing Speed Test",
@@ -211,7 +211,7 @@ export const SITE_ROUTES: SiteRouteDefinition[] = [
     indexable: true,
   },
   {
-    path: "/audio-sync-test",
+    path: "/audio-sync-test/",
     target: "audio-sync",
     title: "Audio Delay Test - Check Headphone and Bluetooth Latency",
     uiTitle: "Audio Latency Test",
@@ -221,7 +221,7 @@ export const SITE_ROUTES: SiteRouteDefinition[] = [
     indexable: true,
   },
   {
-    path: "/speaker-test",
+    path: "/speaker-test/",
     target: "speaker",
     title: "Speaker Test - Check Left and Right Audio Output",
     uiTitle: "Speaker Test",
@@ -231,7 +231,7 @@ export const SITE_ROUTES: SiteRouteDefinition[] = [
     indexable: true,
   },
   {
-    path: "/headphone-test",
+    path: "/headphone-test/",
     target: "headphone",
     title: "Headphone Test - Check Stereo Balance and Ear Channels",
     uiTitle: "Headphone Test",
@@ -241,7 +241,7 @@ export const SITE_ROUTES: SiteRouteDefinition[] = [
     indexable: true,
   },
   {
-    path: "/double-click-test",
+    path: "/double-click-test/",
     target: "double-click",
     title: "Double Click Test - Detect Mouse Switch Bounce Online",
     uiTitle: "Double Click Test",
@@ -251,7 +251,7 @@ export const SITE_ROUTES: SiteRouteDefinition[] = [
     indexable: true,
   },
   {
-    path: "/refresh-rate-test",
+    path: "/refresh-rate-test/",
     target: "refresh-rate",
     title: "Refresh Rate Test - Check Your Monitor Hz Online",
     uiTitle: "Refresh Rate Test",
@@ -261,7 +261,7 @@ export const SITE_ROUTES: SiteRouteDefinition[] = [
     indexable: true,
   },
   {
-    path: "/touchscreen-test",
+    path: "/touchscreen-test/",
     target: "touchscreen",
     title: "Touchscreen Test - Check Touch Points and Dead Zones",
     uiTitle: "Touchscreen Test",
@@ -271,7 +271,7 @@ export const SITE_ROUTES: SiteRouteDefinition[] = [
     indexable: true,
   },
   {
-    path: "/about",
+    path: "/about/",
     target: "about",
     title: "About Device Test Online",
     uiTitle: "About Device Test Online",
@@ -280,7 +280,7 @@ export const SITE_ROUTES: SiteRouteDefinition[] = [
     indexable: true,
   },
   {
-    path: "/contact",
+    path: "/contact/",
     target: "contact",
     title: "Contact Device Test Online",
     uiTitle: "Contact Device Test Online",
@@ -289,7 +289,7 @@ export const SITE_ROUTES: SiteRouteDefinition[] = [
     indexable: true,
   },
   {
-    path: "/privacy",
+    path: "/privacy/",
     target: "privacy",
     title: "Privacy Policy - Device Test Online",
     uiTitle: "Privacy Policy",
@@ -298,7 +298,7 @@ export const SITE_ROUTES: SiteRouteDefinition[] = [
     indexable: true,
   },
   {
-    path: "/faq",
+    path: "/faq/",
     target: "faq",
     title: "FAQ and Hardware Diagnostic Guide",
     uiTitle: "FAQ & Guide",
@@ -307,7 +307,7 @@ export const SITE_ROUTES: SiteRouteDefinition[] = [
     indexable: true,
   },
   {
-    path: "/fix-microphone-not-working",
+    path: "/fix-microphone-not-working/",
     target: "fix-microphone-not-working",
     title: "How to Fix a Microphone That Is Not Working",
     uiTitle: "Fix Microphone Not Working",
@@ -316,7 +316,7 @@ export const SITE_ROUTES: SiteRouteDefinition[] = [
     indexable: true,
   },
   {
-    path: "/fix-webcam-not-working",
+    path: "/fix-webcam-not-working/",
     target: "fix-webcam-not-working",
     title: "How to Fix a Webcam That Is Not Working",
     uiTitle: "Fix Webcam Not Working",
@@ -325,7 +325,7 @@ export const SITE_ROUTES: SiteRouteDefinition[] = [
     indexable: true,
   },
   {
-    path: "/fix-mouse-double-clicking",
+    path: "/fix-mouse-double-clicking/",
     target: "fix-mouse-double-clicking",
     title: "How to Fix a Mouse That Keeps Double Clicking",
     uiTitle: "Fix Mouse Double Clicking",
@@ -334,7 +334,7 @@ export const SITE_ROUTES: SiteRouteDefinition[] = [
     indexable: true,
   },
   {
-    path: "/fix-monitor-not-running-at-144hz",
+    path: "/fix-monitor-not-running-at-144hz/",
     target: "fix-monitor-not-running-at-144hz",
     title: "How to Fix a Monitor That Is Not Running at 144Hz",
     uiTitle: "Fix Monitor Not Running at 144Hz",
@@ -343,7 +343,7 @@ export const SITE_ROUTES: SiteRouteDefinition[] = [
     indexable: true,
   },
   {
-    path: "/fix-headphones-only-playing-in-one-ear",
+    path: "/fix-headphones-only-playing-in-one-ear/",
     target: "fix-headphones-only-playing-in-one-ear",
     title: "How to Fix Headphones That Only Play in One Ear",
     uiTitle: "Fix One-Ear Headphone Audio",
@@ -978,8 +978,13 @@ const defaultMeta = {
 };
 
 export function getRouteDefinition(path: string): SiteRouteDefinition {
+  const normalize = (value: string): string =>
+    value === "/" ? "/" : value.replace(/\/+$/, "");
+  const normalizedPath = normalize(path);
   return (
-    SITE_ROUTES.find((route) => route.path === path) ?? {
+    SITE_ROUTES.find(
+      (route) => normalize(route.path) === normalizedPath,
+    ) ?? {
       path,
       target: "not-found",
       title: `Page Not Found - ${SITE_NAME}`,
@@ -1046,10 +1051,16 @@ function upsertStructuredData(id: string, data: Record<string, unknown>) {
   element.textContent = JSON.stringify(data);
 }
 
+export function getCanonicalUrl(path: string): string {
+  if (path === "/") return `${SITE_URL}/`;
+  const slashPath = path.endsWith("/") ? path : `${path}/`;
+  return `${SITE_URL}${slashPath}`;
+}
+
 export function buildStructuredData(path: string) {
   const route = getRouteDefinition(path);
   const meta = { ...defaultMeta, ...route };
-  const currentUrl = `${SITE_URL}${meta.canonicalPath ?? meta.path}`;
+  const currentUrl = getCanonicalUrl(meta.canonicalPath ?? meta.path);
   const routeContent = getRouteContent(route.target);
 
   switch (routeContent.schemaKind) {
@@ -1139,7 +1150,7 @@ export function buildStructuredData(path: string) {
         mainEntity: {
           "@type": "Organization",
           name: PUBLISHER_NAME,
-          email: "legal@devicetesteronline.com",
+          email: "legal@devicetestonline.com",
         },
       };
     case "privacy":
@@ -1184,7 +1195,7 @@ export function buildStructuredData(path: string) {
 export function applyRouteMetadata(path: string) {
   const route = getRouteDefinition(path);
   const meta = { ...defaultMeta, ...route };
-  const canonicalUrl = `${SITE_URL}${meta.canonicalPath ?? meta.path}`;
+  const canonicalUrl = getCanonicalUrl(meta.canonicalPath ?? meta.path);
 
   document.title = meta.title;
 

@@ -40,7 +40,7 @@ export function ChecklistExportCard({
       "3. Confirm webcam preview and framing.",
       "4. If wireless audio is involved, compare delay on the audio sync test.",
       "",
-      "Generated at https://devicetesteronline.com",
+      "Generated at https://devicetestonline.com",
     ];
 
     const blob = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" });

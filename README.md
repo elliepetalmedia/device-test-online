@@ -2,7 +2,7 @@
 
 Browser-based hardware diagnostics for mice, keyboards, displays, microphones, webcams, controllers, typing, and audio latency.
 
-Live site: [https://devicetesteronline.com](https://devicetesteronline.com)
+Live site: [https://devicetestonline.com](https://devicetestonline.com)
 
 ## Overview
 

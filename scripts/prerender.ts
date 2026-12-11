@@ -3,8 +3,8 @@ import path from "node:path";
 import {
   MODULE_ROUTES,
   SITE_ROUTES,
-  SITE_URL,
   buildStructuredData,
+  getCanonicalUrl,
   getRouteContent,
   getRouteDefinitionByTarget,
 } from "../client/src/lib/site.ts";
@@ -93,7 +93,7 @@ function buildRootFallback(routePath: string): string {
 
 function renderRouteHtml(template: string, routePath: string): string {
   const route = SITE_ROUTES.find((r) => r.path === routePath)!;
-  const canonicalUrl = `${SITE_URL}${route.path}`;
+  const canonicalUrl = getCanonicalUrl(route.path);
   const robots = route.indexable ? "index,follow" : "noindex,nofollow";
   const schema = JSON.stringify(buildStructuredData(route.path)).replace(
     /<\//g,

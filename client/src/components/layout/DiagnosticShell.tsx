@@ -199,7 +199,7 @@ export function DiagnosticShell({
               <TestSummaryModal />
             </div>
             <Link
-              href="/faq"
+              href="/faq/"
               className="flex w-full items-center gap-3 rounded px-3 py-2.5 font-orbitron text-xs tracking-[0.14em] text-muted-foreground transition-all duration-200 hover:bg-surface hover:text-primary"
             >
               <HelpCircle className="h-4 w-4 transition-colors" />
@@ -262,19 +262,19 @@ export function DiagnosticShell({
 
             <footer className="mt-12 border-t border-secondary/10 py-6 text-center font-mono text-xs text-muted-foreground">
               <div className="mb-3 flex flex-wrap justify-center gap-4">
-                <Link href="/about" className="transition-colors hover:text-primary">
+                <Link href="/about/" className="transition-colors hover:text-primary">
                   About
                 </Link>
-                <Link href="/contact" className="transition-colors hover:text-primary">
+                <Link href="/contact/" className="transition-colors hover:text-primary">
                   Contact
                 </Link>
-                <Link href="/privacy" className="transition-colors hover:text-primary">
+                <Link href="/privacy/" className="transition-colors hover:text-primary">
                   Privacy
                 </Link>
               </div>
               <p className="mb-1">
                 Device Test Online is ad-free and uses Google Analytics and a Ko-fi support widget. See{" "}
-                <Link href="/privacy" className="text-primary transition-colors hover:text-primary/80">
+                <Link href="/privacy/" className="text-primary transition-colors hover:text-primary/80">
                   Privacy
                 </Link>{" "}
                 for details.

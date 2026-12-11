@@ -134,6 +134,14 @@ function Router() {
           {renderRouteTarget(route.target)}
         </Route>
       ))}
+      {SITE_ROUTES.filter((route) => route.path !== "/").map((route) => (
+        <Route
+          key={`${route.path}-no-slash`}
+          path={route.path.replace(/\/+$/, "")}
+        >
+          {renderRouteTarget(route.target)}
+        </Route>
+      ))}
       <Route component={NotFound} />
     </Switch>
   );

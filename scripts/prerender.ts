@@ -44,6 +44,16 @@ function buildRootFallback(routePath: string): string {
   const description = escapeHtml(route.description);
 
   const blocks: string[] = [];
+  if (content.troubleshooting) {
+    const { title, checks } = content.troubleshooting;
+    const rows = checks.map(({ symptom, meaning, action, link }) => {
+      const next = link
+        ? `<p><a href="${escapeHtml(getRouteDefinitionByTarget(link.target).path)}">${escapeHtml(link.label)}</a></p>`
+        : "";
+      return `<div><dt>${escapeHtml(symptom)}</dt><dd><p><strong>What it means:</strong> ${escapeHtml(meaning)}</p><p><strong>Try this:</strong> ${escapeHtml(action)}</p>${next}</dd></div>`;
+    });
+    blocks.push(`<section><h2>${escapeHtml(title)}</h2><dl>${rows.join("")}</dl></section>`);
+  }
   if (content.interpretation) {
     blocks.push(
       `<h2>${escapeHtml(content.interpretation.title)}</h2>` +

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { getCanonicalUrl, SITE_ROUTES, SITE_URL } from "../client/src/lib/site.ts";
+import { getCanonicalUrl, getRouteContent, getRouteDefinitionByTarget, SITE_ROUTES, SITE_URL } from "../client/src/lib/site.ts";
 
 const dist = join(import.meta.dirname, "..", "dist", "public");
 const read = (path: string) => readFileSync(join(dist, path), "utf8");
@@ -30,6 +30,25 @@ for (const route of SITE_ROUTES) {
   const scripts = [...html.matchAll(/<script type="application\/ld\+json" data-schema-id="route-schema">([\s\S]*?)<\/script>/g)];
   assert.equal(scripts.length, 1, `Expected one route schema: ${route.path}`);
   assert.equal(JSON.parse(scripts[0][1]).url, canonical, route.path);
+}
+
+const troubleshootingCases = [
+  { target: "mic", symptoms: ["Microphone permission is denied", "The meter stays flat while you speak", "The meter moves but playback is silent"], linkTarget: "fix-microphone-not-working" },
+  { target: "mouse", symptoms: ["A click does not register", "One press seems to register twice", "The scroll wheel skips or reverses", "Polling rate jumps or reads lower than expected"], linkTarget: "double-click" },
+] as const;
+for (const { target, symptoms, linkTarget } of troubleshootingCases) {
+  const route = getRouteDefinitionByTarget(target);
+  const content = getRouteContent(target).troubleshooting;
+  assert(content, route.path);
+  const html = read(join(route.path.slice(1), "index.html"));
+  const section = [...html.matchAll(/<section><h2>([^<]+)<\/h2><dl>([\s\S]*?)<\/dl><\/section>/g)]
+    .find(([, title]) => title === content.title);
+  assert(section, `Missing crawlable troubleshooting: ${route.path}`);
+  assert.deepEqual([...section[2].matchAll(/<dt>([^<]+)<\/dt>/g)].map(([, text]) => text), [...symptoms], route.path);
+  for (const label of ["What it means:", "Try this:"]) {
+    assert.equal(section[2].split(`<strong>${label}</strong>`).length - 1, symptoms.length, route.path);
+  }
+  assert(section[2].includes(`href="${getRouteDefinitionByTarget(linkTarget).path}"`), route.path);
 }
 
 const notFound = read("404.html");
